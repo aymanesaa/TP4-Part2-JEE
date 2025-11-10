@@ -1,3 +1,5 @@
+package com.example;
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -10,6 +12,10 @@ public class Part1 {
         //1
         Publisher publisher=new Publisher();
         publisher.setName("Aymane");
+        Author author=new Author();
+        author.setName("Faragi");
+        author.setEmail("aymane.faragi@gmail.com");
+
 
         Category category1=new Category();
         Category category2=new Category();
@@ -20,6 +26,7 @@ public class Part1 {
         book.setTitre("La crime et le chatiment");
 
         //2
+        book.setAuthor(author);
         book.setPublisher(publisher);
         book.setCategories(Arrays.asList(category1,category2));
 
@@ -37,7 +44,7 @@ public class Part1 {
         EntityManagerFactory emf= Persistence.createEntityManagerFactory("book");
         EntityManager em= emf.createEntityManager();
         em.getTransaction().begin();
-
+        em.persist(author);
         em.persist(publisher);
         em.persist(book);
         em.persist(category1);
@@ -56,6 +63,9 @@ public class Part1 {
 
         em.close();
         emf.close();
+
+        //6
+
 
     }
 }

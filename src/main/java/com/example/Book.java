@@ -1,3 +1,5 @@
+package com.example;
+
 import jakarta.persistence.*;
 
 import java.util.List;
@@ -7,13 +9,16 @@ public class Book {
     @GeneratedValue
     private Integer id;
     private String titre;
-    private String author;
     private Double price;
     private Double discountedPrice;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "publisher_id")
     private Publisher publisher;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "author_id")
+    private Author author;
 
     @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
@@ -23,8 +28,9 @@ public class Book {
     )
     private List<Category> categories;
 
-    @OneToMany(mappedBy = "book",cascade = CascadeType.ALL , orphanRemoval = true , fetch = FetchType.EAGER)
-    private List <Review>reviews;
+    @OneToMany(mappedBy = "book", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Review> reviews;
+
 
     public Integer getId() {
         return id;
@@ -42,11 +48,11 @@ public class Book {
         this.titre = titre;
     }
 
-    public String getAuthor() {
+    public Author getAuthor() {
         return author;
     }
 
-    public void setAuthor(String author) {
+    public void setAuthor(Author author) {
         this.author = author;
     }
 

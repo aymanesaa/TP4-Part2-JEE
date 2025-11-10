@@ -1,3 +1,5 @@
+package com.example;
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -8,6 +10,7 @@ import java.util.List;
 public class Part2 {
     public static void main(String[] args) {
         //1
+
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("book");
         EntityManager em = emf.createEntityManager();
 
@@ -23,6 +26,7 @@ public class Part2 {
         System.out.println();
 
         //2
+
         TypedQuery<Book> query2 = em.createQuery(
                 "select b from Book b where b.publisher.name = :publisherName",
                 Book.class
@@ -33,19 +37,22 @@ public class Part2 {
             System.out.println( b.getTitre()+" publie par :"+b.getPublisher().getName());
         }
         System.out.println();
+
+/*
         //3
         em.getTransaction().begin();
 
-        Book bookToDelete = em.find(Book.class, 1L);
+        Book bookToDelete = em.find(Book.class, 252L);
         if (bookToDelete != null) {
             System.out.println("Suppression du livre: " + bookToDelete.getTitre());
             em.remove(bookToDelete);
         }
         em.getTransaction().commit();
-
+*/
         //4
+
         em.getTransaction().begin();
-        Book nvBook = em.find(Book.class, 2L);
+        Book nvBook = em.find(Book.class, 302);
         if (nvBook != null) {
             nvBook.setPrice(19.37);
 
@@ -55,16 +62,18 @@ public class Part2 {
             em.getTransaction().commit();
         } else {
             em.getTransaction().rollback();
-            System.out.println("Livre non trouvé!");
+            System.out.println("Livre non trouve!");
         }
 
-        //5
-        Book bookTest = em.find(Book.class, 2L);
-        System.out.println("Livre chargé: " + bookTest.getTitre());
+       //5
+        Book bookTest = em.find(Book.class, 302);
+        System.out.println("Livre charge: " + bookTest.getTitre());
 
         System.out.println("Reviews (EAGER): " + bookTest.getReviews().size());
         System.out.println("Publisher (LAZY): " + bookTest.getPublisher().getName());
         System.out.println("Categories (LAZY): " + bookTest.getCategories().size());
+
+
 
         emf.close();
     }
